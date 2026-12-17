@@ -36,7 +36,8 @@ class SentenceTransformerEmbedder:
 def _l2_normalize(matrix: np.ndarray) -> np.ndarray:
     matrix = np.atleast_2d(np.asarray(matrix, dtype=np.float32))
     norms = np.linalg.norm(matrix, axis=1, keepdims=True)
-    return matrix / np.where(norms == 0, 1.0, norms)
+    normalized: np.ndarray = matrix / np.where(norms == 0, 1.0, norms)
+    return normalized
 
 
 class DenseRetriever:

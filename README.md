@@ -193,11 +193,12 @@ The embedder, re-ranker and generator are defined as `Protocol`s. This lets the 
 ## Testing
 
 ```bash
-pytest            # 53 tests, < 1 s, no network or model downloads
+pytest            # 54 tests, < 1 s, no network or model downloads
 ruff check . && ruff format --check .
+mypy              # strict type checking (settings in pyproject.toml)
 ```
 
-The tests use a hashing bag-of-words embedder and a token-overlap re-ranker instead of real models. They cover sentence-boundary chunking, the RRF formula and its edge cases, re-ranker fallback, the refusal path, Ollama error handling (with `httpx.MockTransport`) and API validation. CI runs lint and tests on Python 3.10 and 3.12.
+The tests use a hashing bag-of-words embedder and a token-overlap re-ranker instead of real models. They cover sentence-boundary chunking, the RRF formula and its edge cases, re-ranker fallback, the refusal path, Ollama error handling (with `httpx.MockTransport`) and API validation. CI runs lint, type checking and tests on Python 3.10 and 3.12.
 
 ---
 
