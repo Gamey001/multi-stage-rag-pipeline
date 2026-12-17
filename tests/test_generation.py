@@ -1,7 +1,6 @@
 import httpx
 import pytest
 
-from rag_pipeline.core import generator as generator_module
 from rag_pipeline.core.context import assemble_context, estimate_tokens
 from rag_pipeline.core.generator import GenerationError, OllamaGenerator
 from rag_pipeline.schemas import Chunk, ScoredChunk
@@ -41,7 +40,7 @@ def _mock_post(monkeypatch, handler):
         with httpx.Client(transport=transport) as client:
             return client.post(url, json=json, timeout=timeout)
 
-    monkeypatch.setattr(generator_module.httpx, "post", fake_post)
+    monkeypatch.setattr("rag_pipeline.core.generator.httpx.post", fake_post)
 
 
 def test_ollama_generator_sends_grounded_prompt(monkeypatch):
@@ -67,6 +66,7 @@ def test_ollama_generator_sends_grounded_prompt(monkeypatch):
         httpx.Response(500, text="boom"),
         httpx.Response(200, json={"unexpected": True}),
         httpx.Response(200, json={"message": {"content": "   "}}),
+        httpx.Response(200, json={"message": {"content": 42}}),
     ],
 )
 def test_ollama_generator_raises_generation_error(monkeypatch, response):
