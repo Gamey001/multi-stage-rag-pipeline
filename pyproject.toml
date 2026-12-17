@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.5"]
+dev = ["pytest>=8.0", "ruff>=0.5", "mypy>=1.10"]
 
 [tool.setuptools.packages.find]
 include = ["rag_pipeline*"]
@@ -35,3 +35,20 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["rag_pipeline", "main.py", "tests"]
+strict = true
+
+# Tests are type-checked, but fixtures and test functions don't need annotations.
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_calls = false
+
+# rank_bm25 ships without type information.
+[[tool.mypy.overrides]]
+module = "rank_bm25"
+ignore_missing_imports = true

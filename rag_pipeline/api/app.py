@@ -74,7 +74,8 @@ def create_app(pipeline_factory: Callable[[], RAGPipeline] | None = None) -> Fas
     app = FastAPI(title="Multi-Stage RAG Pipeline", version=__version__, lifespan=lifespan)
 
     def get_pipeline(request: Request) -> RAGPipeline:
-        return request.app.state.pipeline
+        pipeline: RAGPipeline = request.app.state.pipeline
+        return pipeline
 
     @app.get("/health", response_model=HealthResponse)
     def health(request: Request) -> HealthResponse:

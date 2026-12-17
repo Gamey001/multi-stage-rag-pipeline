@@ -52,6 +52,6 @@ class OllamaGenerator:
         except (KeyError, TypeError, ValueError) as exc:
             raise GenerationError(f"Unexpected Ollama response: {exc}") from exc
 
-        if not content or not content.strip():
+        if not isinstance(content, str) or not content.strip():
             raise GenerationError("Ollama returned an empty answer")
         return content.strip()
