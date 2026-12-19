@@ -32,7 +32,7 @@ class OllamaGenerator:
         base_url: str,
         model: str,
         timeout_seconds: float = 60.0,
-        keep_alive: str = "30m",
+        keep_alive: str = "5m",
     ) -> None:
         self._url = f"{base_url.rstrip('/')}/api/chat"
         self._model = model

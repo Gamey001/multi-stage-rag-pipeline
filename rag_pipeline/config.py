@@ -62,7 +62,7 @@ class Settings:
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "llama3.2"
     ollama_timeout_seconds: float = 60.0
-    ollama_keep_alive: str = "30m"
+    ollama_keep_alive: str = "5m"
 
     def __post_init__(self) -> None:
         positive = {

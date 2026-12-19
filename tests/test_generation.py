@@ -61,7 +61,7 @@ def test_ollama_generator_sends_grounded_prompt(monkeypatch):
     assert "ONLY the numbered context" in captured["body"]
     assert "[1] ctx" in captured["body"]
     body = json.loads(captured["body"])
-    assert body["keep_alive"] == "30m"
+    assert body["keep_alive"] == "5m"
 
 
 @pytest.mark.parametrize(
