@@ -27,15 +27,24 @@ def build_user_prompt(question: str, context: str) -> str:
 
 
 class OllamaGenerator:
-    def __init__(self, base_url: str, model: str, timeout_seconds: float = 60.0) -> None:
+    def __init__(
+        self,
+        base_url: str,
+        model: str,
+        timeout_seconds: float = 60.0,
+        keep_alive: str = "5m",
+    ) -> None:
         self._url = f"{base_url.rstrip('/')}/api/chat"
         self._model = model
         self._timeout = timeout_seconds
+        self._keep_alive = keep_alive
 
     def generate(self, question: str, context: str) -> str:
         payload = {
             "model": self._model,
             "stream": False,
+            # Keep the model in memory between requests to avoid reloading it.
+            "keep_alive": self._keep_alive,
             # Low temperature keeps answers anchored to the retrieved passages.
             "options": {"temperature": 0.1},
             "messages": [

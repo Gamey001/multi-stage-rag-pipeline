@@ -77,7 +77,10 @@ class RAGPipeline:
         generator = None
         if settings.generation_enabled:
             generator = OllamaGenerator(
-                settings.ollama_base_url, settings.ollama_model, settings.ollama_timeout_seconds
+                settings.ollama_base_url,
+                settings.ollama_model,
+                settings.ollama_timeout_seconds,
+                settings.ollama_keep_alive,
             )
         return cls(
             chunks=chunks,

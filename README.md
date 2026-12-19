@@ -160,6 +160,7 @@ All settings are environment variables. See [`.env.example`](.env.example).
 | `RAG_CONTEXT_MAX_TOKENS` | `1500` | Context budget (estimated at about 4 characters per token) |
 | `RAG_GENERATION_ENABLED` | `true` | Turns the LLM stage on or off |
 | `OLLAMA_BASE_URL` / `OLLAMA_MODEL` | `http://localhost:11434` / `llama3.2` | LLM endpoint and model |
+| `OLLAMA_KEEP_ALIVE` | `5m` | How long Ollama keeps the model loaded after a request |
 
 ---
 
