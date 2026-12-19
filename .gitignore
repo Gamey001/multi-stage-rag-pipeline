@@ -21,3 +21,6 @@ venv/
 # Local model and index caches
 .cache/
 *.npy
+
+# Claude code
+CLAUDE.md
